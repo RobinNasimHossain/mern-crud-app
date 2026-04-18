@@ -100,6 +100,30 @@ curl -X POST http://localhost:5000/api/products \
 - `npm run preview` — preview the production build
 - `npm run lint` — ESLint
 
+## Deploy to Vercel
+
+This repo is pre-configured as a Vercel monorepo (static client + serverless
+Express API):
+
+- `vercel.json` — install + build + rewrite `/api/*` to `api/index.js`
+- `api/index.js` — exports the Express app as a serverless function
+- `package.json` (root) — declares the serverless function's dependencies
+
+### Steps
+
+1. Sign in at https://vercel.com and click **Add New → Project**.
+2. Import `RobinNasimHossain/mern-crud-app`.
+3. Framework preset: **Other** (leave build/output fields alone — `vercel.json`
+   handles them).
+4. Add an environment variable:
+   - `MONGO_URI` → your MongoDB Atlas connection string, e.g.
+     `mongodb+srv://USER:PASS@cluster.xxx.mongodb.net/mern_crud_app?retryWrites=true&w=majority`
+5. Click **Deploy**. Vercel will build the client, deploy `api/index.js` as a
+   serverless function, and rewrite `/api/*` into it.
+
+> In MongoDB Atlas, under **Network Access**, add `0.0.0.0/0` (or Vercel's IP
+> ranges) so the function can connect.
+
 ## License
 
 MIT
